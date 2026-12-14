@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 直接讨论
+    url: https://github.com/wycwdmgs-ux/gameai/discussions
+    about: 不确定是不是 bug？先开讨论区聊。

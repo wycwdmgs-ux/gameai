@@ -1,0 +1,28 @@
+# 统一换行符，避免 Windows/macOS/Linux 混用导致整文件 diff
+* text=auto eol=lf
+
+# 二进制文件不做换行转换与文本 diff
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.pdf binary
+*.zip binary
+*.gz binary
+*.7z binary
+*.exe binary
+*.dll binary
+*.so binary
+*.dylib binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+
+# 锁文件在 diff 中折叠，且不参与语言统计
+package-lock.json linguist-generated=true -diff
+pnpm-lock.yaml linguist-generated=true -diff
+yarn.lock linguist-generated=true -diff
+poetry.lock linguist-generated=true -diff
+Cargo.lock linguist-generated=true -diff
