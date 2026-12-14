@@ -94,7 +94,14 @@ git push --force-with-lease
 ```bash
 git clone https://github.com/wycwdmgs-ux/gameai.git
 cd gameai
+pwsh scripts/setup-hooks.ps1    # Windows
+./scripts/setup-hooks.sh        # macOS / Linux（等价于 git config core.hooksPath .githooks）
 ```
+
+**必须执行一次 `setup-hooks`**，否则下面两个本地钩子不生效：
+
+- `commit-msg`：提交信息不符合 Conventional Commits 直接拒绝提交，不用等 CI
+- `pre-push`：直接 push `main` 时本地拦截，省一次远端拒绝的往返
 
 依赖与启动命令随实现补充到 README 的「开发」一节，所有人保持一致，不私自换版本。
 
