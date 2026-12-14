@@ -1,0 +1,27 @@
+#!/bin/sh
+# 校验提交信息符合 Conventional Commits，本地即可拦截，不依赖 CI
+msg_file="$1"
+subject=$(head -n 1 "$msg_file" | tr -d '\r')
+
+# 自动生成的提交放行
+case "$subject" in
+  "Merge "*|"Revert "*|"fixup!"*|"squash!"*|"amend!"*)
+    exit 0
+    ;;
+esac
+
+pattern='^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([^)]+\))?!?: .{1,72}$'
+
+if ! printf '%s' "$subject" | grep -Eq "$pattern"; then
+  echo "" >&2
+  echo "✖ 提交信息不符合规范：" >&2
+  echo "    $subject" >&2
+  echo "" >&2
+  echo "  格式：<type>(<scope>): <subject>   （subject 不超过 72 字）" >&2
+  echo "  type：feat fix docs style refactor perf test build ci chore revert" >&2
+  echo "  示例：feat(ai): 增加巡逻路径的 A* 寻路" >&2
+  echo "" >&2
+  exit 1
+fi
+
+exit 0

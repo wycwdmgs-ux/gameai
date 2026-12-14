@@ -1,0 +1,20 @@
+#!/bin/sh
+# 本地拦截直推 main：远端已有强制保护，本地先挡住，省一次失败往返
+remote="$1"
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  case "$remote_ref" in
+    refs/heads/main)
+      echo "" >&2
+      echo "✖ 禁止直接 push 到 main（远端已启用强制保护）。" >&2
+      echo "  请改用 PR 流程：" >&2
+      echo "    git switch -c feat/your-feature" >&2
+      echo "    git push -u origin feat/your-feature" >&2
+      echo "    gh pr create --base main --fill" >&2
+      echo "" >&2
+      exit 1
+      ;;
+  esac
+done
+
+exit 0
