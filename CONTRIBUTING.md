@@ -47,11 +47,27 @@ docs: 补充本地启动步骤
 
 ## 3. Pull Request
 
-1. PR 目标分支一律为 `main`，标题沿用上面的提交格式。
+`main` 已启用**强制保护规则**（ruleset `protect-main`），以下由 GitHub 强制执行，绕不过去：
+
+- 禁止直接 push，所有改动必须走 PR
+- 禁止 force-push、禁止删除 `main`
+- 必须解决全部 review 评论
+- 仓库只允许 **squash merge**，且合并后自动删除源分支（保持 `main` 线性）
+
+人工约定部分：
+
+1. PR 目标分支一律为 `main`，标题沿用上面的提交格式（CI 会校验 `PR 标题检查`）。
 2. 描述里写清：**做了什么 / 为什么 / 怎么验证**，勾选模板里的自检项。
-3. **至少 1 名 reviewer 批准**后由作者自己合并（squash merge），保持 `main` 线性。
+3. 团队稳定后把 review 门槛提到 **1 人批准**：`Settings → Rules → protect-main → Require a pull request before merging → Required approvals = 1`。
 4. 合并前必须：CI 通过、无冲突、本地跑通一次。
 5. 单个 PR 尽量小（建议 < 400 行），大改动拆成多个 PR 分步合并。
+
+合并命令（网页点 Squash and merge 等价）：
+
+```bash
+gh pr create --base main --fill
+gh pr merge --squash --delete-branch
+```
 
 ## 4. Code Review
 
